@@ -1,6 +1,6 @@
 # ಸಂಕಲ್ಪ (Sankalpa) Todo
 
-**ಸಂಕಲ್ಪ (Sankalpa)** — a Todoist-inspired dark-mode task manager built with **FastAPI**, **SQLite**, and a clean vanilla HTML/CSS/JS frontend.
+**ಸಂಕಲ್ಪ (Sankalpa)** — a Task manager built with **FastAPI**, **SQLite**, and a clean vanilla HTML/CSS/JS frontend.
 
 ![Sankalpa Todo — Upcoming Board View](./sankalpa.png)
 
