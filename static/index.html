@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಸಂಕಲ್ಪ (Sankalpa) — Upcoming</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <div class="profile-wrapper">
+          <button
+            class="user-profile-btn"
+            id="profileBtn"
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            title="Workspace menu"
+          >
+            <span class="avatar" aria-hidden="true">ಸ</span>
+            <span class="user-name">ಸಂಕಲ್ಪ <span class="user-name-sub">(Sankalpa)</span></span>
+            <svg class="icon-xs chevron" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="profile-menu hidden" id="profileMenu" role="menu">
+            <div class="profile-menu-header">
+              <div class="profile-menu-title">ಸಂಕಲ್ಪ (Sankalpa) Workspace</div>
+              <div class="profile-menu-stats" id="profileMenuStats">0 active · 0 completed</div>
+              <div class="profile-menu-sub">SQLite local DB · FastAPI</div>
+            </div>
+            <div class="profile-menu-divider"></div>
+            <button class="profile-menu-item" id="menuGoUpcoming" type="button" role="menuitem">
+              <svg class="icon-xs" viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M3 8h14" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Upcoming board</span>
+            </button>
+            <button class="profile-menu-item" id="menuGoCompleted" type="button" role="menuitem">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M5.4 8.2l1.8 1.8L10.8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Completed tasks</span>
+            </button>
+            <div class="profile-menu-divider"></div>
+            <button class="profile-menu-item" id="menuExportJson" type="button" role="menuitem">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none">
+                <path d="M8 2.5v7.5M5 7.5L8 10.5l3-3M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Export backup (JSON)</span>
+            </button>
+            <a class="profile-menu-item" href="/docs" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none">
+                <path d="M9.5 2.5h4v4M13.5 2.5L7.5 8.5M6 3.5H3.5a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>API Docs (/docs)</span>
+            </a>
+            <button class="profile-menu-item" id="menuOpenShortcuts" type="button" role="menuitem">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M4.5 7h1M7.5 7h1M10.5 7h1M5.5 9.5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <span>Keyboard shortcuts</span>
+            </button>
+          </div>
+        </div>
+        <div class="sidebar-top-actions">
+          <button class="icon-btn" id="notifBtn" type="button" title="Overdue & notifications" aria-label="Notifications">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none">
+              <path d="M10 3a5 5 0 00-5 5v3.2L3.6 13a.8.8 0 00.6 1.3h11.6a.8.8 0 00.6-1.3L15 11.2V8a5 5 0 00-5-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8.2 16a2 2 0 003.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="notif-dot hidden" id="notifDot"></span>
+          </button>
+          <button class="icon-btn" id="collapseSidebarBtn" type="button" title="Toggle sidebar" aria-label="Collapse sidebar">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none">
+              <rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7.5 3.5v13" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Quick Add Task -->
+        <button class="quick-add-btn" id="sidebarAddTaskBtn" type="button">
+          <span class="quick-add-circle" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Add task</span>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav class="nav-list">
+          <button class="nav-item" id="navSearch" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 20 20" fill="none">
+                <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Search</span>
+            <span class="nav-kbd">⌘K</span>
+          </button>
+
+          <button class="nav-item" data-view="inbox" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M3.5 11.5l1.6-6.2A1.5 1.5 0 016.55 4h6.9a1.5 1.5 0 011.45 1.3l1.6 6.2M3.5 11.5v3.5A1.5 1.5 0 005 16.5h10a1.5 1.5 0 001.5-1.5v-3.5M3.5 11.5h3.8l1.2 1.8h3l1.2-1.8h3.8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="nav-label">Inbox</span>
+            <span class="nav-count" id="countInbox">0</span>
+          </button>
+
+          <button class="nav-item" data-view="today" type="button">
+            <span class="nav-icon today-icon">
+              <svg viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M3 8h14" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+              <span class="today-num" id="todayIconNum">9</span>
+            </span>
+            <span class="nav-label">Today</span>
+            <span class="nav-count" id="countToday">0</span>
+          </button>
+
+          <button class="nav-item active" data-view="upcoming" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6.5 2.5v3M13.5 2.5v3M3 8h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="7" cy="11.5" r="0.9" fill="currentColor"/>
+                <circle cx="10" cy="11.5" r="0.9" fill="currentColor"/>
+                <circle cx="13" cy="11.5" r="0.9" fill="currentColor"/>
+                <circle cx="7" cy="14.2" r="0.9" fill="currentColor"/>
+                <circle cx="10" cy="14.2" r="0.9" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="nav-label">Upcoming</span>
+            <span class="nav-count" id="countUpcoming"></span>
+          </button>
+
+          <button class="nav-item" data-view="filters" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 20 20" fill="none">
+                <rect x="3.5" y="3.5" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11.3" y="3.5" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="3.5" y="11.3" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11.3" y="11.3" width="5.2" height="5.2" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Filters &amp; Labels</span>
+          </button>
+
+          <button class="nav-item" data-view="completed" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 20 20" fill="none">
+                <circle cx="5" cy="10" r="1.3" fill="currentColor"/>
+                <circle cx="10" cy="10" r="1.3" fill="currentColor"/>
+                <circle cx="15" cy="10" r="1.3" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="nav-label">Completed</span>
+            <span class="nav-count" id="countCompleted"></span>
+          </button>
+        </nav>
+
+        <!-- Favorites Section -->
+        <section class="sidebar-section" id="favoritesSection">
+          <div class="section-header">
+            <span class="section-title">Favorites</span>
+          </div>
+          <div class="section-list" id="favoritesList"></div>
+        </section>
+
+        <!-- My Projects Section -->
+        <section class="sidebar-section">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-title">My Projects</span>
+              <span class="usage-badge" id="projectUsageBadge">0</span>
+            </div>
+            <button class="icon-btn-xs" id="addProjectBtn" type="button" title="Add project" aria-label="Add project">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="section-list" id="projectsList"></div>
+        </section>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="footer-btn" id="helpBtn" type="button">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8.3 7.8a1.8 1.8 0 013.4.7c0 1.2-1.7 1.5-1.7 2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="10" cy="14" r="0.85" fill="currentColor"/>
+          </svg>
+          <span>Help &amp; shortcuts</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-area">
+      <!-- Top Utility Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn hidden" id="expandSidebarBtn" type="button" title="Show sidebar" aria-label="Show sidebar">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none">
+              <rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7.5 3.5v13" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+          <span class="topbar-crumb" id="topbarCrumb"></span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="calendar-chip" id="sqliteChip">
+            <svg class="icon-xs" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2.5" width="12" height="11" rx="1.8" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M2 6h12M5.5 1.5v2M10.5 1.5v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span>SQLite Synced</span>
+            <button class="chip-close" id="dismissChipBtn" type="button" aria-label="Dismiss">&times;</button>
+          </div>
+
+          <div class="display-wrapper">
+            <button class="display-btn" id="displayBtn" type="button">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7.7 4v12M12.3 4v12" stroke="currentColor" stroke-width="1.3"/>
+              </svg>
+              <span id="displayBtnLabel">Display: Board</span>
+            </button>
+
+            <div class="popover hidden" id="displayPopover">
+              <div class="popover-section">
+                <div class="popover-title">Layout</div>
+                <div class="segmented-row">
+                  <button class="seg-btn active" data-layout="board" type="button">Board</button>
+                  <button class="seg-btn" data-layout="list" type="button">List</button>
+                </div>
+              </div>
+              <div class="popover-section">
+                <div class="popover-title">Priority filter</div>
+                <div class="priority-filter-row" id="priorityFilterRow">
+                  <button class="pill-btn active" data-priority="all" type="button">All</button>
+                  <button class="pill-btn p1" data-priority="1" type="button">P1</button>
+                  <button class="pill-btn p2" data-priority="2" type="button">P2</button>
+                  <button class="pill-btn p3" data-priority="3" type="button">P3</button>
+                  <button class="pill-btn p4" data-priority="4" type="button">P4</button>
+                </div>
+              </div>
+              <div class="popover-section">
+                <label class="toggle-row">
+                  <span>Show completed tasks</span>
+                  <input type="checkbox" id="showCompletedToggle" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Header -->
+      <div class="view-header" id="viewHeader">
+        <div class="view-title-row">
+          <h1 class="view-title" id="viewTitle">Upcoming</h1>
+          <div class="view-actions" id="viewActions"></div>
+        </div>
+
+        <!-- Upcoming Controls Row (Month selector + < Today >) -->
+        <div class="upcoming-controls" id="upcomingControls">
+          <div class="month-picker-wrap">
+            <button class="month-picker-btn" id="monthPickerBtn" type="button">
+              <span id="monthLabel">December 2026</span>
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <input type="date" id="jumpDateInput" class="hidden-date-input" aria-label="Jump to date" />
+          </div>
+
+          <div class="date-nav-group">
+            <button class="date-nav-btn" id="prevWeekBtn" type="button" title="Previous days" aria-label="Previous days">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none">
+                <path d="M10 3.5L5.5 8 10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="date-nav-btn today-btn" id="jumpTodayBtn" type="button">Today</button>
+            <button class="date-nav-btn" id="nextWeekBtn" type="button" title="Next days" aria-label="Next days">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none">
+                <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dynamic Workspace -->
+      <div class="workspace" id="workspace"></div>
+    </main>
+  </div>
+
+  <!-- Quick Add / Edit Task Modal -->
+  <div class="modal-backdrop hidden" id="taskModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="taskModalHeading">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="taskModalHeading">Add task</h2>
+        <button class="icon-btn" id="closeTaskModalBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="taskForm" class="modal-body">
+        <input type="hidden" id="taskIdInput" />
+
+        <div class="form-group">
+          <input
+            type="text"
+            id="taskTitleInput"
+            class="title-input"
+            placeholder="Task name, e.g., Pack chargers & travel adapter"
+            required
+            maxlength="300"
+          />
+        </div>
+
+        <div class="form-group">
+          <textarea
+            id="taskDescInput"
+            class="desc-input"
+            rows="3"
+            placeholder="Description"
+          ></textarea>
+        </div>
+
+        <div class="quick-date-pills">
+          <button type="button" class="mini-pill" data-quick-date="today">Today</button>
+          <button type="button" class="mini-pill" data-quick-date="tomorrow">Tomorrow</button>
+          <button type="button" class="mini-pill" data-quick-date="nextweek">Next week</button>
+          <button type="button" class="mini-pill" data-quick-date="clear">No date</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field-label">
+            <span>Due date</span>
+            <input type="date" id="taskDueDateInput" class="field-input" />
+          </label>
+
+          <label class="field-label">
+            <span>Priority</span>
+            <select id="taskPriorityInput" class="field-input">
+              <option value="1">P1 — Urgent (Red)</option>
+              <option value="2">P2 — High (Amber)</option>
+              <option value="3">P3 — Medium (Blue)</option>
+              <option value="4" selected>P4 — Normal (Gray)</option>
+            </select>
+          </label>
+
+          <label class="field-label">
+            <span>Project</span>
+            <select id="taskProjectInput" class="field-input">
+              <option value="">Inbox</option>
+            </select>
+          </label>
+
+          <label class="field-label">
+            <span>Recurrence</span>
+            <select id="taskRecurrenceInput" class="field-input">
+              <option value="none">No repeat</option>
+              <option value="daily">Every day</option>
+              <option value="weekly">Every week</option>
+              <option value="monthly">Every month</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <div class="field-label-text">Labels</div>
+          <div class="label-picker" id="taskLabelPicker"></div>
+        </div>
+
+        <!-- Subtasks section (shown for both create & edit) -->
+        <div class="form-group subtasks-box" id="subtasksSection">
+          <div class="field-label-text">Subtasks</div>
+          <div class="subtask-list" id="modalSubtaskList"></div>
+          <div class="subtask-add-row">
+            <input
+              type="text"
+              id="newSubtaskInput"
+              class="field-input"
+              placeholder="Add a subtask and press Enter..."
+            />
+            <button type="button" class="btn-secondary" id="addSubtaskBtn">Add</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-danger hidden" id="deleteTaskBtn">Delete task</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn-ghost" id="cancelTaskModalBtn">Cancel</button>
+            <button type="submit" class="btn-primary" id="saveTaskBtn">Add task</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Project Modal -->
+  <div class="modal-backdrop hidden" id="projectModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="projectModalHeading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="projectModalHeading">Add project</h2>
+        <button class="icon-btn" id="closeProjectModalBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="projectForm" class="modal-body">
+        <label class="field-label">
+          <span>Project name</span>
+          <input type="text" id="projectNameInput" class="field-input" placeholder="e.g., Weekend Getaway" required maxlength="80" />
+        </label>
+
+        <div class="form-group">
+          <div class="field-label-text">Color</div>
+          <div class="color-swatches" id="projectColorSwatches"></div>
+        </div>
+
+        <label class="toggle-row">
+          <span>Add to Favorites</span>
+          <input type="checkbox" id="projectFavoriteInput" />
+        </label>
+
+        <label class="toggle-row">
+          <span>Show shared badge</span>
+          <input type="checkbox" id="projectSharedInput" />
+        </label>
+
+        <div class="modal-footer">
+          <div></div>
+          <div class="modal-footer-right">
+            <button type="button" class="btn-ghost" id="cancelProjectModalBtn">Cancel</button>
+            <button type="submit" class="btn-primary">Create project</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Label Modal -->
+  <div class="modal-backdrop hidden" id="labelModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="labelModalHeading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="labelModalHeading">Add label</h2>
+        <button class="icon-btn" id="closeLabelModalBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="labelForm" class="modal-body">
+        <label class="field-label">
+          <span>Label name</span>
+          <input type="text" id="labelNameInput" class="field-input" placeholder="e.g., packing" required maxlength="50" />
+        </label>
+
+        <div class="form-group">
+          <div class="field-label-text">Color</div>
+          <div class="color-swatches" id="labelColorSwatches"></div>
+        </div>
+
+        <label class="toggle-row">
+          <span>Add to Favorites</span>
+          <input type="checkbox" id="labelFavoriteInput" />
+        </label>
+
+        <div class="modal-footer">
+          <div></div>
+          <div class="modal-footer-right">
+            <button type="button" class="btn-ghost" id="cancelLabelModalBtn">Cancel</button>
+            <button type="submit" class="btn-primary">Create label</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Command Search Modal -->
+  <div class="modal-backdrop hidden" id="searchModalBackdrop" role="dialog" aria-modal="true" aria-label="Search tasks">
+    <div class="modal-card modal-search">
+      <div class="search-input-wrap">
+        <svg class="icon-sm" viewBox="0 0 20 20" fill="none">
+          <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="globalSearchInput" placeholder="Search tasks, projects, or labels..." autocomplete="off" />
+        <button class="icon-btn" id="closeSearchModalBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Help & Shortcuts Modal -->
+  <div class="modal-backdrop hidden" id="helpModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalHeading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpModalHeading">Keyboard Shortcuts &amp; Tips</h2>
+        <button class="icon-btn" id="closeHelpModalBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body shortcuts-list">
+        <div class="shortcut-row"><span>Quick add task</span><kbd>Q</kbd></div>
+        <div class="shortcut-row"><span>Open search</span><kbd>Ctrl / ⌘ + K</kbd></div>
+        <div class="shortcut-row"><span>Toggle Board / List layout</span><kbd>B</kbd></div>
+        <div class="shortcut-row"><span>Jump to Today in Upcoming</span><kbd>T</kbd></div>
+        <div class="shortcut-row"><span>Drag cards across columns</span><span class="muted">Reschedules due date</span></div>
+        <div class="shortcut-row"><span>Close modals / popovers</span><kbd>Esc</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">
+    <span id="toastMessage">Task completed</span>
+    <button type="button" class="toast-action hidden" id="toastUndoBtn">Undo</button>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
