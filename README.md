@@ -53,8 +53,4 @@ API docs are also available at **http://127.0.0.1:8269/docs**.
 | `PORT` | `8269` | Port for the Uvicorn server |
 | `SANKALPA_DB_PATH` | `./sankalpa.db` | Path to the SQLite database file |
 
-## Running Tests
 
-```bash
-pytest
-```
